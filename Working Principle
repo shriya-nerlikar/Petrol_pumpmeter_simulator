@@ -1,0 +1,52 @@
+The whole circuit is built around one core component IC 74193, a 4-bit up-down counter. Think of it as a small register that holds a number between 0 and 15. During entry that number goes up. During dispensing it goes down. When it hits zero the pump stops.
+Everything else in the circuit is just controlling when and how that counter moves.
+
+# Step 1 Power On
+Circuit starts in ENTRY mode. IC 7476 flip-flop output Q is LOW (0). This means:
+The ₹100 button path is open customer can press it
+The 555 timer clock path is blocked i.e. pump cannot start yet
+Display shows 0
+
+# Step 2 Customer Enters Amount
+
+Customer presses the ₹100 button. Each press sends one clean pulse through an AND gate to the UP pin of IC 74193. Counter increments by 1. Display updates immediately.
+
+For ₹500 — customer presses 5 times display shows 5.
+
+If they make a mistake they press CLEAR. This sends a HIGH pulse to the CLEAR pin of IC 74193 which resets it to 0000 instantly. They start again.
+
+
+# Step 3 Customer Confirms
+
+Customer presses CONFIRM. This sends a clock pulse to IC 7476. The flip-flop output Q goes HIGH (1). This single change does two things at the same time:
+
+
+Q=1 passed through a NOT gate becomes 0 i.e. this 0 goes into the AND gate on the ₹100 button path i.e. AND gate output goes to 0 so button is now physically blocked
+Q=1 enables the AND gate on the 555 clock path so clock can now pass through when START is pressed
+ System is now locked and ready.
+
+
+# Step 4  Customer Presses START
+
+START button sends 1 to the AND gate on the clock path. That gate now has MODE=1 and START=1 and ZERO=0 — all three inputs are 1 — AND gate opens — 555 clock pulses begin reaching the DOWN pin of IC 74193.
+
+DISPENSING LED (yellow) turns ON.
+
+
+# Step 5 Dispensing Happens
+
+Every 1 second the 555 timer sends a pulse. Each pulse decrements IC 74193 by 1. Display counts down — 5, 4, 3, 2, 1.
+
+Each decrement represents 1 litre of fuel dispensed. At ₹100 per litre this is accurate.
+
+
+Step 6  Automatic Stop
+
+When counter reaches 0000 all four output bits Q3 Q2 Q1 Q0 are LOW simultaneously. The zero detector built from two chained NOR gates from IC 7402 detects this and its output goes HIGH.
+
+This HIGH signal does two things:
+Passes through NOT gate to close the AND gate on the clock path — 555 pulses stop reaching DOWN pin — counter freezes at 0 and
+Drives the COMPLETE LED (red) ON
+
+
+DISPENSING LED turns OFF. Transaction is complete. No human needed to stop it.
