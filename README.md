@@ -1,4 +1,4 @@
-# Petrol_pumpmeter_simulator
+# Petrolpumpmeter_simulator
 A fully hardware based digital petrol pump simulator built using standard TTL logic ICs no microcontroller, no software, pure digital logic design.
 The idea is simple the customer presses a button for every ₹100 they want to spend, confirms the amount, and the circuit automatically dispenses the equivalent fuel in litres and stops on its own when done.
 
